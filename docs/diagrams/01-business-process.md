@@ -9,15 +9,15 @@ Last reviewed: 2026-11-28 · commit `14cab72`
 ```mermaid
 flowchart LR
   V["Visitor opens the page"] --> RD{"read localStorage linktree-v2"}
-  RD -->|"missing or wrong shape"| DEF["3 default links"]
-  RD -->|"valid, non http(s) links dropped"| LIST["saved links"]
+  RD -->|"missing, unreadable JSON or not an array"| DEF["3 default links"]
+  RD -->|"array: bad or non http(s) items dropped, may leave No links yet"| LIST["saved links"]
   DEF --> PAGE["link page: open link in new tab, Share or Copy link"]
   LIST --> PAGE
-  ED["Owner opens /edit, noindex, not linked"] --> EACT["add or remove link"]
+  ED["Any visitor who knows /edit opens it: no login, noindex, not linked"] --> EACT["add or remove link"]
   EACT -->|"blank label or URL not http(s)"| ERRL["inline error, list unchanged"]
   EACT -->|"add ok"| SAVE["write list to localStorage"]
-  EACT -->|"remove"| UNDO["Undo offered, then write list"]
-  UNDO --> SAVE
+  EACT -->|"remove: saved at once"| SAVE
+  SAVE -.->|"after remove"| UNDO["Undo offered; pressing it writes the link back"]
   SAVE --> OTHER["storage event ends pending Undo in other tabs"]
   AG["Caller POST /api/mcp"] --> MCP["JSON-RPC: get_links, search_links over the authored links only"]
   MCP -->|"unknown tool or method"| ERR["JSON-RPC error"]
