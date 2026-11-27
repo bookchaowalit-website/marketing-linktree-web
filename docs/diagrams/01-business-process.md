@@ -28,7 +28,7 @@ flowchart LR
 
 Sources: `components/link-page.tsx`, `app/edit/page.tsx`, `lib/linktree.ts`, `lib/local-store.ts`, `app/api/mcp/route.ts`, `lib/sentry.ts`, `next.config.ts`, `.github/workflows/ci.yml`, `README.md`, `PRODUCT.md`
 
-ข้อเท็จจริงจากโค้ด: ผู้เยี่ยมชมคนอื่นเห็นเฉพาะลิงก์ที่เขียนไว้สามลิงก์เสมอ (แก้ไขอยู่ใน browser ของคนแก้); `/more-projects` เป็น 308 ไป `https://bookchaowalit.com/`; รายละเอียด Share/Copy และ Undo ข้ามแท็บอ้างจาก `PRODUCT.md` [ต้องยืนยัน กับ `components/link-page.tsx`]
+ข้อเท็จจริงจากโค้ด: ผู้เยี่ยมชมคนอื่นเห็นเฉพาะลิงก์ที่เขียนไว้สามลิงก์เสมอ (แก้ไขอยู่ใน browser ของคนแก้); `/more-projects` เป็น 308 ไป `https://bookchaowalit.com/`; Share/Copy link และการยกเลิก Undo ข้ามแท็บตรวจกับ `components/link-page.tsx` แล้ว
 
 ## To-Be (PRODUCT.md §Live URL and deploy state)
 
