@@ -23,7 +23,7 @@ flowchart LR
   MCP -->|"unknown tool or method"| ERR["JSON-RPC error"]
   ERRS["Browser or server error"] --> SEN["Sentry, errors only, only when NEXT_PUBLIC_SENTRY_DSN is set"]
   DEV["Push to main"] --> CI["CI: shared ci-node + security workflows"]
-  OWN["Owner runs Vercel CLI deploy; Git link names the old repo, so a push does not deploy [ต้องยืนยัน: state from PRODUCT.md]"] --> LIVE["Live site, can lag main"]
+  DEV --> OWN["Vercel Git link deploys every push to main (verified 2026-11-28; not gated by CI)"] --> LIVE["Live site: production = main HEAD 1c281fa"]
 ```
 
 Sources: `components/link-page.tsx`, `app/edit/page.tsx`, `lib/linktree.ts`, `lib/local-store.ts`, `app/api/mcp/route.ts`, `lib/sentry.ts`, `next.config.ts`, `.github/workflows/ci.yml`, `README.md`, `PRODUCT.md`
@@ -46,10 +46,10 @@ Sources: `PRODUCT.md`
 
 | ID | As-Is → To-Be | Status | Owner | Evidence |
 |---|---|---|---|---|
-| G1 | Vercel deploy ด้วย CLI เท่านั้น (Git link ชี้ repo เก่า) ทำให้ push ไป main ไม่ deploy และ live ช้ากว่า main → Vercel Git deploy ทุกครั้งที่ push ไป main | blocked | owner | `PRODUCT.md` §Live URL and deploy state (owner action D9) |
+| G1 | Vercel deploy ด้วย CLI เท่านั้น (Git link ชี้ repo เก่า) ทำให้ push ไป main ไม่ deploy และ live ช้ากว่า main → Vercel Git deploy ทุกครั้งที่ push ไป main | done | owner | `PRODUCT.md` §Live URL and deploy state (owner action D9); Vercel API 2026-11-28: project `bookchaowalit-linktree-frontend` Git link → `bookchaowalit-website/marketing-linktree-web`, production branch `main` |
 | G2 | ไม่มี To-Be ของกระบวนการแอป (เช่น เผยแพร่ลิงก์ให้ผู้เยี่ยมชมทุกคน) → owner กำหนดหรือยืนยันว่าคงเป็น local editor | decide | owner | `PRODUCT.md` §What does not work |
 
 ## Open questions
 
 - Known limits ใน `PRODUCT.md` (Undo ข้ามแท็บ, Restore default links ข้ามแท็บ) เป็นแอป frozen ที่ยังไม่แก้ ไม่ใช่ gap ของ To-Be
-- สถานะ deploy ตรวจจาก `PRODUCT.md` (2026-10-23) ไม่ได้ตรวจกับ Vercel [ต้องยืนยัน]
+- ไม่มีคำถามค้างเรื่อง deploy: production = main HEAD 1c281fa ผ่าน Vercel Git (ตรวจกับ Vercel API 2026-11-28)
