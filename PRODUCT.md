@@ -33,7 +33,8 @@ A portfolio visitor who wants to see a personal link page and try editing it loc
 ## Live URL and deploy state
 
 - Live: https://linktree.bookchaowalit.com (HTTP 200 on 2026-10-23).
-- The Vercel project `bookchaowalit-linktree-frontend` is deployed only by CLI. Its last production deploy is the CVE patch (2026-10-23, CLI, commit ced177a). Its Git link names the old repository `bookchaowalit/bookchaowalit-linktree-frontend`, so a push to `main` does not deploy: the L2 work stays undeployed until the owner reconnects Vercel Git to this repository (owner action D9). `NEXT_PUBLIC_SENTRY_DSN` is already set on the Vercel project (Sentry project `marketing-linktree-web`, org `personal-yu0`).
+- The Vercel project `bookchaowalit-linktree-frontend` is Git-linked to this repository (production branch `main`), so a push to `main` starts a production deploy (production updates once the build succeeds) (verified 2026-11-28 via the Vercel API). Production was at commit 1c281fa (main HEAD, deployed via Vercel Git) on that date.
+  `NEXT_PUBLIC_SENTRY_DSN` is already set on the Vercel project (Sentry project `marketing-linktree-web`, org `personal-yu0`).
 
 ## Boundaries
 

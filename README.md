@@ -2,7 +2,7 @@
 
 A link-in-bio page with three authored links and a local editor at `/edit` (not linked from the page, `noindex`): add or remove links in this browser, and they survive a reload. Nothing is published.
 
-Live: https://linktree.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://linktree.bookchaowalit.com (Vercel Git deploy: a push to `main` starts a deploy; see `PRODUCT.md`).
 
 ## What it does not do
 
